@@ -23,6 +23,40 @@ npm test
 npm run test:e2e
 ```
 
+## Electron 独立客户端
+
+桌面工程复用同一套 React/Vite 代码，原有 `npm run dev`、`npm run build` 和 Web 部署方式保持不变。
+
+开发模式：
+
+```bash
+npm run desktop:dev
+```
+
+客户端安全冒烟测试：
+
+```bash
+npm run desktop:test
+```
+
+生成 macOS x64 客户端：
+
+```bash
+# 仅生成可运行 .app
+npm run desktop:pack:mac
+
+# 生成 .app、DMG 安装镜像和 ZIP
+npm run desktop:build:mac
+```
+
+输出位于 `release/`：
+
+- `release/mac/BidGen 智能标书工作台.app`
+- `release/BidGen-0.1.0-x64.dmg`
+- `release/BidGen-0.1.0-mac-x64.zip`
+
+当前产物为未签名的开发验证包，可在生成它的 Mac 上测试。向其他用户正式分发前，需要配置 Apple Developer ID、代码签名和 Apple 公证；未签名不影响源码构建，但会触发 macOS Gatekeeper 提示。
+
 ## 已实现
 
 - 项目生命周期：支持新建空白项目、打开本地项目、项目设置、自动保存、显式保存与 `Ctrl/⌘+S` 快捷保存；项目名称、编号、标包、采购人、负责人和截止时间可维护，最近打开项目刷新后自动恢复；保存失败会明确提示，未保存离开会预警；
@@ -55,6 +89,7 @@ npm run test:e2e
 - 指定大小压缩：按用户输入的最小/最大 MB 范围逐轮重建 PDF，准确报告是否落入范围；检测到数字签名结构时拒绝破坏性重建，并回写通过复核的切片及 ZIP；
 - 最终导出：真实生成并下载 DOCX、整册 PDF、PDF 切片、ZIP 和包含页面范围、大小及 SHA-256 的 JSON 清单；DOCX/PDF 保留正文加粗、斜体、下划线、列表、表格和图片等结构；
 - 桌面、平板、手机响应式布局，键盘焦点和减少动态效果支持。
+- Electron 桌面壳：保留完整 Web 工程，增加 macOS 独立客户端；生产环境只加载本地打包资源，关闭 Node 集成，启用上下文隔离、进程沙箱、单实例和外部导航拦截；支持 `.app`、DMG 与 ZIP 构建。
 
 ## 当前边界
 
@@ -94,6 +129,9 @@ npm run test:e2e
 - `src/screenshotWorkspace.ts`：多截图拼接、证据坐标映射和规则冲突合并；
 - `src/data.ts`：演示要求与交付部件；
 - `src/types.ts`：前端领域类型。
+- `electron/main.cjs`、`electron/preload.cjs`：Electron 主进程、安全窗口和最小只读桌面桥接；
+- `electron-builder.yml`：macOS `.app`、DMG、ZIP 和应用图标配置；
+- `desktop-tests/app.spec.ts`：Electron 源码模式与打包应用安全冒烟测试。
 
 ## 项目文档
 

@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react'
 import { viteStaticCopy } from 'vite-plugin-static-copy'
 
 export default defineConfig({
+  // Relative asset paths work both on a web server and inside Electron's
+  // packaged file:// renderer without maintaining a second frontend build.
+  base: './',
   plugins: [
     react(),
     viteStaticCopy({

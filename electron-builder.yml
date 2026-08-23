@@ -1,0 +1,40 @@
+appId: com.springzyc.bidgen
+productName: BidGen 智能标书工作台
+copyright: Copyright © 2026 springzyc
+
+directories:
+  output: release
+  buildResources: desktop/assets
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+
+asar: true
+npmRebuild: false
+electronDist: node_modules/electron/dist
+
+mac:
+  icon: desktop/assets/icon.png
+  category: public.app-category.business
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - dmg
+    - zip
+
+dmg:
+  title: BidGen ${version}
+  artifactName: BidGen-${version}-${arch}.${ext}
+  contents:
+    - x: 140
+      y: 220
+    - x: 420
+      y: 220
+      type: link
+      path: /Applications
+
+artifactName: BidGen-${version}-${os}-${arch}.${ext}
