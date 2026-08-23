@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.playwright-cli/
+.playwright-mcp/
+.commandcode/
+.tmp/
+output/
+test-results/
+playwright-report/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+.DS_Store
+/*.png
+/*.ofd
